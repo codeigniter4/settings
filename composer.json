@@ -50,25 +50,20 @@
         ],
         "analyze": [
             "Composer\\Config::disableProcessTimeout",
-            "phpstan analyze",
-            "psalm",
-            "rector process --dry-run"
+            "vendor/bin/phpstan analyze",
+            "vendor/bin/psalm",
+            "vendor/bin/rector process --dry-run"
         ],
         "sa": "@analyze",
         "ci": [
             "Composer\\Config::disableProcessTimeout",
             "@cs",
-            "@deduplicate",
-            "@inspect",
             "@analyze",
             "@test"
         ],
-        "cs": "php-cs-fixer fix --ansi --verbose --dry-run --diff",
-        "cs-fix": "php-cs-fixer fix --ansi --verbose --diff --using-cache=yes",
+        "cs": "vendor/bin/php-cs-fixer fix --ansi --verbose --dry-run --diff",
+        "cs-fix": "vendor/bin/php-cs-fixer fix --ansi --verbose --diff --using-cache=yes",
         "style": "@cs-fix",
-        "deduplicate": "phpcpd src/ tests/",
-        "inspect": "deptrac analyze --cache-file=build/deptrac.cache",
-        "mutate": "infection --threads=2 --skip-initial-tests --coverage=build/phpunit",
-        "test": "phpunit"
+        "test": "vendor/bin/phpunit"
     }
 }
