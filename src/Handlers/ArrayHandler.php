@@ -167,13 +167,11 @@ class ArrayHandler extends BaseHandler
         foreach ($this->pendingProperties as $info) {
             $key = $info['class'] . ($info['context'] === null ? '' : '::' . $info['context']);
 
-            if (! isset($grouped[$key])) {
-                $grouped[$key] = [
-                    'class'   => $info['class'],
-                    'context' => $info['context'],
-                    'changes' => [],
-                ];
-            }
+            $grouped[$key] ??= [
+                'class'   => $info['class'],
+                'context' => $info['context'],
+                'changes' => [],
+            ];
 
             $grouped[$key]['changes'][] = $info;
         }
